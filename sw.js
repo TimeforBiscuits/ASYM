@@ -1,5 +1,5 @@
 // Offline cache for the app shell (and Google Fonts once fetched).
-const CACHE = 'asym-v2';
+const CACHE = 'asym-v3';
 const SHELL = [
   './',
   'index.html',
@@ -26,10 +26,13 @@ self.addEventListener('activate', (e) => {
 });
 
 // Network first (so updates arrive), falling back to cache when offline.
+// cache: 'no-cache' makes the browser check with the server instead of reusing
+// its own HTTP cache (GitHub Pages allows 10 minutes), so a new version shows
+// up on the next launch.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));

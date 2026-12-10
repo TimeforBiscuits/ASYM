@@ -582,7 +582,15 @@ body[data-units='wht-pnk'] { --you: #f4f4f4; --opf: #ff3f6c; }
 
 /* ===== Portrait (Targeting Solution is landscape-only; ASYM works both ways) ===== */
 @media (orientation: portrait) {
-  .unit { gap: 10px; padding: 12px 12px 12px; }
+  /* Same space above and below, so the device is centred on the screen's
+     vertical midline (the Dynamic Island inset is larger than the home bar's). */
+  body {
+    --edge-y: max(16px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+    padding-top: var(--edge-y);
+    padding-bottom: var(--edge-y);
+    align-items: center;
+  }
+  .unit { gap: 10px; padding: 12px 12px 12px; height: 100%; max-height: 800px; }
   .topbar { height: 50px; gap: 6px; padding: 0 2px; }
   .bigkey { min-width: 0; flex: 1 1 0; padding: 0 4px; }
   .guard { flex: 1 1 0; display: flex; min-width: 0; }

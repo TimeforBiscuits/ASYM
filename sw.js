@@ -1,5 +1,5 @@
 // Offline cache for the app shell (and Google Fonts once fetched).
-const CACHE = 'asym-v3';
+const CACHE = 'asym-v4';
 const SHELL = [
   './',
   'index.html',

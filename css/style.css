@@ -268,7 +268,7 @@ button {
 .controls {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   /* align columns with the LCD cells: bezel padding + lcd inner padding */
   padding: 0 calc(clamp(5px, 1.6vh, 8px) + 6px);
 }
@@ -468,7 +468,7 @@ body[data-units='wht-pnk'] { --you: #f4f4f4; --opf: #ff3f6c; }
 .lcd-row {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
 }
 .lcd-cell {
@@ -594,8 +594,8 @@ body[data-units='wht-pnk'] { --you: #f4f4f4; --opf: #ff3f6c; }
   .lcd-status { font-size: clamp(14px, 4.6vw, 20px); gap: 10px; flex-wrap: wrap; row-gap: 2px; }
   .lcd-row { padding: 0 2px; }
   .lcd-cell { height: 46%; margin: 0 2px; gap: 1.5vh; }
-  .cell-cap { font-size: clamp(12px, 3.6vw, 16px); letter-spacing: 1px; }
-  .cell-val { font-size: min(60px, 11.5vw); }
+  .cell-cap { font-size: clamp(13px, 4.2vw, 18px); letter-spacing: 1px; }
+  .cell-val { font-size: min(80px, 16vw); }
   .pg-head { min-width: 1.4em; padding: 0 2px; }
   .controls { gap: 0; padding: 0 2px; }
   .ctl-label { font-size: clamp(10px, 3.2vw, 13px); }

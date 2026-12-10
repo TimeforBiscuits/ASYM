@@ -1,4 +1,4 @@
-import { RULES, RULE_ORDER, LIMITS, DEFAULTS, plan, maxGroup } from './asym.js';
+import { LIMITS, DEFAULTS, plan, maxGroup } from './asym.js';
 import * as sfx from './audio.js';
 
 // ---------- Themes (same as Targeting Solution) ----------
@@ -51,13 +51,6 @@ const CONTROLS = [
     cap: 'INITIATIVE',
     fmt: (v) => SIDE[v],
     step: (v) => (v === 'you' ? 'opfor' : 'you'),
-  },
-  {
-    key: 'rule',
-    label: 'RULE',
-    cap: 'RULES',
-    fmt: (v) => RULES[v].label,
-    step: (v, d) => RULE_ORDER[(RULE_ORDER.indexOf(v) + d + RULE_ORDER.length) % RULE_ORDER.length],
   },
 ];
 function clamp(v, { min, max }) {
@@ -178,7 +171,7 @@ function blink(el) {
 // ---------- Setup view ----------
 function renderSetup() {
   for (const c of CONTROLS) valueCells[c.key].querySelector('.cell-val').innerHTML = c.fmt(state[c.key]);
-  const p = plan(state.you, state.opfor, state.init, state.rule);
+  const p = plan(state.you, state.opfor, state.init);
   if (!p.moves.length) {
     els.lcdStatus.innerHTML = `<span class="warn">NO UNITS TO MOVE</span>`;
     return;
@@ -336,7 +329,7 @@ function renderCursor() {
 }
 
 function tag() {
-  return `${SIDE.you} ${state.you} v ${SIDE.opfor} ${state.opfor} &middot; ${RULES[state.rule].label}`;
+  return `${SIDE.you} ${state.you} v ${SIDE.opfor} ${state.opfor}`;
 }
 
 async function plotKey() {
@@ -350,7 +343,7 @@ async function plotKey() {
 }
 
 async function runPlot() {
-  const p = plan(state.you, state.opfor, state.init, state.rule);
+  const p = plan(state.you, state.opfor, state.init);
   if (!p.moves.length) {
     sfx.sfxError();
     showSetup();
@@ -524,7 +517,6 @@ function init() {
   if (Number.isInteger(s.you)) state.you = clamp(s.you, LIMITS.you);
   if (Number.isInteger(s.opfor)) state.opfor = clamp(s.opfor, LIMITS.opfor);
   if (s.init === 'you' || s.init === 'opfor') state.init = s.init;
-  if (RULES[s.rule]) state.rule = s.rule;
 
   buildControls();
   buildOptions();
